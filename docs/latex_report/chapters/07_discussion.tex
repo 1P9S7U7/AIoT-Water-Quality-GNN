@@ -1,26 +1,24 @@
 \chapter{Đánh giá, giới hạn và hướng phát triển}
 \section{Thành quả}
-Pipeline chạy được trên dataset thật, tạo 516 windows có $X=(516,8,149,4)$, $y=(516,149,4)$, adjacency $=(149,149)$, tensor hữu hạn và ma trận kề đối xứng. ST-GNN tốt hơn GRU trong thử nghiệm. FedAvg history có 10 vòng loss giảm đều.
+Pipeline chạy được trên dataset thật, tạo 516 windows có $X=(516,8,149,4)$, $y=(516,149,4)$ và $y\_mask=(516,149,4)$. Baseline GRU đã được sửa để chạy độc lập theo từng trạm; GraphConv dùng adjacency chuẩn hóa; loss và metric dùng mask; FedAvg đã chuyển sang subgraph địa lý, mini-batch và có đánh giá test global.
+
+\section{Diễn giải kết quả}
+Với seed 42, GRU đạt $R^2=0,7641$, ST-GNN đạt $R^2=0,6167$ và FedAvg ST-GNN đạt $R^2=0,6293$ trên scaled test metric. Chênh lệch này cho thấy cần thận trọng khi quy kết lợi ích cho lớp đồ thị. Nó có thể phản ánh cấu hình huấn luyện, độ thưa của adjacency, phân bố thiếu hoặc heterogeneity giữa các cụm địa lý.
 
 \section{Giới hạn}
 \begin{itemize}
-\item Metric chưa inverse transform.
-\item Chưa đánh giá test global FedAvg.
-\item Client hiện chia theo cửa sổ, chưa đúng hoàn toàn client là đồ thị con.
-\item Nội suy có thể tạo tín hiệu nhân tạo ở khoảng trống dài.
-\item Chưa có nhiều seed/khoảng tin cậy.
-\item Dashboard chưa hiển thị dự báo live.
+\item Kết quả hiện tại mới dùng một seed và chưa có khoảng tin cậy.
+\item FedAvg loss giảm từ 4,1334 ở vòng 1 xuống 1,8914 ở vòng 20; giá trị thấp nhất là 1,8674 ở vòng 19. Xu hướng giảm là tích cực nhưng chưa đủ chứng minh hội tụ mạnh.
+\item Các metric gốc gộp bốn chỉ số có đơn vị khác nhau; khi so sánh quy chuẩn cần xem bảng theo từng chỉ số.
+\item Nội suy vẫn có thể tạo tín hiệu nhân tạo ở khoảng trống dài, dù đã loại các ô đó khỏi loss và metric.
+\item Chưa tích hợp Flower runtime chính thức và chưa có persistence/ablation baseline.
 \end{itemize}
-
-\section{Học hỏi từ hệ thống AIoT tham khảo}
-Các hệ thống IoT/AI tham khảo cho thấy pipeline đầy đủ thường gồm thiết bị biên, truyền dữ liệu, lưu trữ, mô hình AI, ứng dụng và kiểm thử. Đồ án 049 áp dụng cùng cách phân tầng nhưng thay cảm biến đơn lẻ bằng các trạm quan trắc, thay LSTM bằng ST-GNN và bổ sung client/server FedAvg.
 
 \section{Hướng phát triển}
 \begin{itemize}
-\item Tích hợp Flower Simulation/ServerApp.
-\item Chia trạm thành cụm địa lý, mỗi client có adjacency riêng.
-\item Đánh giá FedAvg bằng MAE/RMSE/$R^2$ cùng test set.
-\item Bổ sung metric theo đơn vị gốc và từng chỉ số.
-\item Thêm persistence, LSTM/TCN và ablation.
-\item Nối API với bản đồ, lịch sử, dự báo, cảnh báo.
+\item Chạy nhiều seed và báo cáo trung bình, độ lệch chuẩn, khoảng tin cậy.
+\item Thử row-normalized adjacency, self-loop khác nhau, dropout và learning-rate nhỏ hơn cho FedAvg.
+\item Bổ sung persistence baseline, ablation không GraphConv và đánh giá theo từng trạm/chỉ số.
+\item Tích hợp Flower Simulation/ServerApp và nối dashboard với bản đồ, lịch sử, dự báo, cảnh báo.
+\item Đối chiếu metric theo từng chỉ số với QCVN sau khi xác định rõ đơn vị và ngưỡng áp dụng.
 \end{itemize}

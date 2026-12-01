@@ -6,16 +6,19 @@
 
 Xây dựng nguyên mẫu dự báo chất lượng nước theo tuần bằng ST-GNN (Graph Convolution + GRU), sử dụng bốn chỉ số `pH`, `DO`, `CODMn`, `NH4N`, đồng thời mô phỏng Federated Learning với FedAvg trên ba client.
 
-## Kết quả hiện tại
+## Kết quả mới nhất
 
-Pipeline đã chạy trên dataset thật và tạo 516 cửa sổ thời gian, mỗi cửa sổ gồm 8 tuần, 149 trạm và 4 biến. Dữ liệu được chia theo thời gian thành 412 cửa sổ train và 104 cửa sổ test. Ma trận kề có kích thước 149×149, đối xứng và có đường chéo bằng 1.
+Pipeline chạy trên dữ liệu thật và tạo 516 cửa sổ thời gian, mỗi cửa sổ gồm 8 tuần, 149 trạm và 4 biến. Dữ liệu được chia theo thời gian thành 412 cửa sổ train và 104 cửa sổ test. Các metric dưới đây được tính bằng `y_mask`, chỉ trên ô mục tiêu có quan sát thực tế.
 
-| Mô hình | MAE scaled | RMSE scaled | R² scaled |
-|---|---:|---:|---:|
-| GRU | 0.4620 | 0.7004 | 0.0810 |
-| ST-GNN | 0.3336 | 0.5180 | 0.4973 |
+| Mô hình | MAE scaled | RMSE scaled | R² scaled | MAE đơn vị gốc |
+|---|---:|---:|---:|---:|
+| GRU theo từng trạm | 0.5447 | 0.9564 | 0.7641 | 0.5515 |
+| ST-GNN | 0.7629 | 1.2193 | 0.6167 | 0.7615 |
+| FedAvg ST-GNN | 0.7457 | 1.1989 | 0.6293 | 0.7225 |
 
-Trong mô phỏng FedAvg với 3 client và 10 vòng, mean local loss giảm từ 1.3830 xuống 1.2318. Đây là loss cục bộ; checkpoint FedAvg vẫn cần được đánh giá trên test set trước khi kết luận về hiệu năng toàn cục.
+Trong lần chạy seed 42, GRU độc lập theo từng trạm tốt hơn ST-GNN về metric tổng thể. Vì vậy không được kết luận rằng GraphConv luôn cải thiện kết quả; kết quả hiện tại cho thấy cần ablation, nhiều seed và phân tích theo từng chỉ số trước khi đưa ra kết luận về đóng góp không gian.
+
+FedAvg dùng 20 vòng, 3 local epoch, mini-batch 32 và client theo subgraph địa lý. Mean local loss giảm từ 4.1334 ở vòng 1 xuống 1.8914 ở vòng 20; giá trị thấp nhất là 1.8674 ở vòng 19. Checkpoint global có R² scaled 0.6293 trên test mask.
 
 ## Cấu trúc repository
 
@@ -24,10 +27,10 @@ AIoT-049/
 ├── data/
 │   ├── raw/                 # dataset local, không commit lên GitHub
 │   └── processed/           # metadata và artifact nhỏ; file NPZ lớn bị ignore
-├── dashboard/               # dashboard HTML nguyên mẫu
+├── dashboard/               # dashboard HTML đọc dữ liệu qua API
 ├── docs/
 │   ├── architecture/        # sơ đồ kiến trúc draw.io/XML
-│   └── latex_report/        # source LaTeX, không gồm PDF build
+│   └── latex_report/        # source LaTeX
 ├── results/                 # metrics/history JSON; checkpoint bị ignore
 ├── src/
 │   ├── data_pipeline.py
@@ -49,15 +52,9 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Dữ liệu
+## Dữ liệu và mask
 
-Dataset gốc không được commit vì kích thước lớn và có thể có điều kiện sử dụng riêng. Đặt file tại:
-
-```text
-data/raw/full_dataset.csv
-```
-
-Sau đó chạy preprocessing:
+Dataset gốc đặt tại `data/raw/full_dataset.csv`. Chạy preprocessing:
 
 ```powershell
 python -m src.data_pipeline `
@@ -65,20 +62,13 @@ python -m src.data_pipeline `
   --output data/processed
 ```
 
-Pipeline xử lý các giá trị `< DL` thành missing, căn chỉnh dữ liệu theo tuần, chọn trạm có đủ dữ liệu, nội suy trong miền quan sát, chuẩn hóa và tạo đồ thị k-NN theo khoảng cách địa lý.
+Pipeline chuyển `< DL` thành missing, tạo `y_mask` trước khi điền, fit scaler trên train, nội suy/điền median chỉ trong train và forward-fill theo quá khứ ở test. `GraphConv` chuẩn hóa adjacency đối xứng trong lúc chạy.
 
-## Huấn luyện
+## Huấn luyện centralized
 
 ```powershell
-python -m src.train `
-  --data-dir data/processed `
-  --model stgnn `
-  --epochs 20
-
-python -m src.train `
-  --data-dir data/processed `
-  --model gru `
-  --epochs 20
+python -m src.train --data-dir data/processed --model stgnn --epochs 20 --batch 32 --seed 42
+python -m src.train --data-dir data/processed --model gru --epochs 20 --batch 32 --seed 42
 ```
 
 ## Mô phỏng FedAvg
@@ -86,12 +76,14 @@ python -m src.train `
 ```powershell
 python -m src.federated `
   --data-dir data/processed `
-  --rounds 10 `
+  --rounds 20 `
   --clients 3 `
-  --local-epochs 1
+  --local-epochs 3 `
+  --batch 32 `
+  --seed 42
 ```
 
-Phiên bản hiện tại là mô phỏng FedAvg bằng PyTorch, chưa phải Flower runtime chính thức. Flower Simulation là hướng phát triển tiếp theo; yêu cầu giai đoạn 1 hiện tại chỉ cần mô phỏng FedAvg.
+KMeans chia 149 trạm theo latitude/longitude thành các subgraph client. Các file `results/*.json` là nguồn số liệu chuẩn cho báo cáo.
 
 ## API và dashboard
 
@@ -99,22 +91,12 @@ Phiên bản hiện tại là mô phỏng FedAvg bằng PyTorch, chưa phải Fl
 uvicorn src.api:app --reload
 ```
 
-Mở `http://127.0.0.1:8000/docs`. Dashboard nguyên mẫu nằm tại `dashboard/index.html`.
+Mở `http://127.0.0.1:8000/dashboard/` để xem dashboard live, hoặc `http://127.0.0.1:8000/docs` để xem API. Dashboard đọc metadata, số trạm, metric ba mô hình và lịch sử loss FedAvg qua `fetch()`.
 
 ## Báo cáo
 
-Báo cáo LaTeX nằm trong bộ source bàn giao riêng. Khi đưa vào repository, đặt tại `reports/latex_report/` và biên dịch bằng XeLaTeX:
+Source LaTeX nằm trong `docs/latex_report/`. Các bảng kết quả cần được đối chiếu trực tiếp với `results/stgnn_metrics.json`, `results/gru_metrics.json`, `results/fedavg_metrics.json` và `results/fedavg_history.json`.
 
-```powershell
-cd reports/latex_report
-xelatex main.tex
-xelatex main.tex
-```
+## Giới hạn
 
-## Giới hạn và công việc tiếp theo
-
-Metric hiện tại là scaled metrics, chưa phải sai số theo đơn vị gốc. Client FedAvg hiện được chia theo cửa sổ dữ liệu, chưa hoàn toàn tương ứng với các đồ thị con địa lý trong kiến trúc mục tiêu. Mã nguồn federated.py đã có logic tạo fedavg_metrics.json sau khi chạy; môi trường phát triển cần PyTorch để sinh file này. Cần bổ sung metric theo từng chỉ số, inverse transform, nhiều seed và chia client theo cụm địa lý.
-
-## Tái lập kết quả
-
-Không commit dataset, checkpoint, file cache Python hoặc môi trường ảo. Người dùng cần chuẩn bị dataset local và chạy lại pipeline theo các lệnh trên. Mọi kết quả trong báo cáo phải được đối chiếu từ các file JSON trong `results/`.
+Kết quả hiện tại chỉ là một seed. ST-GNN chưa vượt GRU trong lần chạy mới; cần chạy nhiều seed, thêm persistence baseline, kiểm tra phân bố thiếu theo từng trạm/chỉ số, và cân nhắc ổn định FedAvg do loss giữa các vòng còn dao động. Flower runtime chính thức và cảnh báo theo QCVN vẫn là hướng phát triển tiếp theo.

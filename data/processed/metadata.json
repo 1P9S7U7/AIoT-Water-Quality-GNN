@@ -680,5 +680,7 @@
   "train_windows": 412,
   "test_windows": 104,
   "min_complete": 40,
-  "knn": 5
+  "knn": 5,
+  "mask": "y_mask marks measured target cells before filling",
+  "split_policy": "train interpolation + train median; test forward-fill from past only"
 }

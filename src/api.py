@@ -5,6 +5,8 @@ import csv
 import json
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,13 @@ RESULTS_DIR = ROOT / "results"
 app = FastAPI(
     title="AIoT Water Quality Prediction",
     version="0.1.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -68,3 +77,8 @@ def metrics(model_name: str):
 @app.get("/federated")
 def federated():
     return read_json(RESULTS_DIR / "fedavg_history.json")
+
+
+DASHBOARD_DIR = ROOT / "dashboard"
+if DASHBOARD_DIR.exists():
+    app.mount("/dashboard", StaticFiles(directory=DASHBOARD_DIR, html=True), name="dashboard")

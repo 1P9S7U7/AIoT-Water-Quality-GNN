@@ -4,15 +4,15 @@
 Tham số & Giá trị & Tham số & Giá trị\\\midrule
 Lookback & 8 tuần & Horizon & 1 tuần\\
 Trạm & 149 & Windows & 516\\
-Train/Test & 412/104 & Client & 3\\
-Graph & k-NN=5 & Epoch & 20 centralized\\\bottomrule
+Train/Test & 412/104 & Client & 3 subgraph địa lý\\
+Graph & k-NN=5, chuẩn hóa đối xứng & Epoch & 20 centralized\\\bottomrule
 \end{tabular}\end{table}
 
 \section{Mô hình}
-Input $X$ có dạng $B\times T\times N\times F$. GraphConv truyền thông tin theo $A$ và biến đổi tuyến tính. Tensor sau đó đổi thành các chuỗi $B\times N\times T\times H$, đưa qua GRU. Head tuyến tính trả về $B\times N\times F$. MSE được tối ưu bằng Adam với learning rate $10^{-3}$. Baseline GRU lấy trung bình các node rồi chỉ học chiều thời gian.
+Input $X$ có dạng $B\times T\times N\times F$. GraphConv thêm self-loop và chuẩn hóa đối xứng $\hat A=D^{-1/2}(A+I)D^{-1/2}$ trước khi tổng hợp đặc trưng. Tensor sau đó đổi thành các chuỗi $B\times N\times T\times H$, đưa qua GRU. Head tuyến tính trả về $B\times N\times F$. MSE có mask được tối ưu bằng Adam với learning rate $10^{-3}$. Baseline GRU bỏ GraphConv nhưng vẫn chạy một chuỗi GRU độc lập cho từng trạm, nhờ đó phép so sánh cô lập đúng đóng góp của quan hệ đồ thị.
 
-\section{Đánh giá}
-MAE là sai số tuyệt đối trung bình; RMSE phạt sai số lớn; $R^2$ đo tỷ lệ biến thiên giải thích được. Kết quả hiện tại tính trên không gian chuẩn hóa, phù hợp so sánh tương đối nhưng chưa phải sai số theo mg/l hoặc pH.
+\section{Xử lý thiếu và đánh giá}
+Mặt nạ $y\_mask$ được tạo trước mọi bước điền dữ liệu và lưu cùng artifact. Scaler chỉ fit trên phần train. Các khoảng thiếu trong train được nội suy theo chiều quá khứ và điền median train; tại test chỉ forward-fill từ quá khứ. Loss và các metric MAE, RMSE, $R^2$, HAE đều chỉ tính trên các ô có $y\_mask=1$. Kết quả được báo cáo đồng thời trong không gian chuẩn hóa và sau inverse transform về đơn vị gốc.
 
-\section{FedAvg}
-Mỗi vòng, ba client nhận global state, local train một epoch, trả state. Server trung bình có trọng số theo số cửa sổ. Mean local loss được ghi theo vòng. Đây là kiểm chứng logic trước khi tích hợp Flower runtime.
+\section{FedAvg theo subgraph}
+KMeans trên tọa độ địa lý chia 149 trạm thành ba client. Client $k$ nhận $X[:,:,V_k,:]$ và $A[V_k,V_k]$, huấn luyện mini-batch 32 trong ba local epoch, rồi gửi state về server. Server gộp state theo số lượng mẫu-node bằng FedAvg qua 20 vòng. Do các lớp GRU, Linear và GraphConv không phụ thuộc trực tiếp vào số node, các client có kích thước subgraph khác nhau vẫn gộp được trọng số.
