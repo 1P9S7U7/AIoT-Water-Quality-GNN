@@ -2,51 +2,51 @@
   {
     "round": 1,
     "clients": 3,
-    "mean_local_loss": 1.3829524119695027
+    "mean_local_loss": 1.3769383430480957
   },
   {
     "round": 2,
     "clients": 3,
-    "mean_local_loss": 1.3628950516382854
+    "mean_local_loss": 1.355743666489919
   },
   {
     "round": 3,
     "clients": 3,
-    "mean_local_loss": 1.3438576062520344
+    "mean_local_loss": 1.3356776038805644
   },
   {
     "round": 4,
     "clients": 3,
-    "mean_local_loss": 1.3257492184638977
+    "mean_local_loss": 1.3166731397310893
   },
   {
     "round": 5,
     "clients": 3,
-    "mean_local_loss": 1.3084716200828552
+    "mean_local_loss": 1.2986265818277996
   },
   {
     "round": 6,
     "clients": 3,
-    "mean_local_loss": 1.291913131872813
+    "mean_local_loss": 1.2815064787864685
   },
   {
     "round": 7,
     "clients": 3,
-    "mean_local_loss": 1.2760223746299744
+    "mean_local_loss": 1.265202711025874
   },
   {
     "round": 8,
     "clients": 3,
-    "mean_local_loss": 1.2607462306817372
+    "mean_local_loss": 1.2496669590473175
   },
   {
     "round": 9,
     "clients": 3,
-    "mean_local_loss": 1.2460204164187114
+    "mean_local_loss": 1.2347999811172485
   },
   {
     "round": 10,
     "clients": 3,
-    "mean_local_loss": 1.2317805886268616
+    "mean_local_loss": 1.2205147246519725
   }
 ]
