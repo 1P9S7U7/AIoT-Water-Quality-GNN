@@ -1,0 +1,24 @@
+\chapter{Thực nghiệm và kết quả}
+\section{So sánh mô hình}
+\begin{table}[H]\centering\caption{Kết quả trên không gian chuẩn hóa}\begin{tabular}{lrrr}\toprule
+Mô hình & MAE scaled & RMSE scaled & $R^2$ scaled\\\midrule
+GRU & 0,4620236 & 0,7003761 & 0,0809938\\
+ST-GNN & 0,3336246 & 0,5179990 & 0,4972944\\\bottomrule
+\end{tabular}\end{table}
+
+ST-GNN giảm MAE khoảng 27,8\% và RMSE khoảng 26,0\% so với GRU; $R^2$ tăng từ 0,0810 lên 0,4973. Điều này ủng hộ vai trò của tương quan không gian. Tuy nhiên đây là một lần chạy 20 epoch, metric scaled, cần đánh giá thêm nhiều seed và inverse transform.
+
+\section{FedAvg}
+\begin{table}[H]\centering\caption{Mean local loss qua 10 vòng}\begin{tabular}{rrrr}\toprule
+Vòng & Loss & Vòng & Loss\\\midrule
+1 & 1,3829524 & 6 & 1,2919131\\
+2 & 1,3628951 & 7 & 1,2760224\\
+3 & 1,3438576 & 8 & 1,2607462\\
+4 & 1,3257492 & 9 & 1,2460204\\
+5 & 1,3084716 & 10 & 1,2317806\\\bottomrule
+\end{tabular}\end{table}
+
+Loss giảm 0,1512, tương đương khoảng 10,9\%, và giảm đều qua từng vòng. Đây là bằng chứng logic tổng hợp hoạt động; chưa đủ kết luận FedAvg tốt hơn centralized vì chưa có metric test của global checkpoint.
+
+\section{Kiểm tra artifact}
+Dữ liệu tạo được $X=(516,8,149,4)$, $y=(516,149,4)$ và adjacency $=(149,149)$. Tensor hữu hạn, ma trận kề đối xứng, đường chéo bằng 1.

@@ -1,0 +1,173 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arch049_v4" name="Kien truc 049 v4 (Subgraph FL)">
+    <mxGraphModel dx="2980" dy="1613" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1360" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=24;fontColor=#0F172A;fontStyle=1;" value="Kiến trúc hệ thống AIoT dự báo chất lượng nước bằng ST-GNN và Học liên kết theo cụm" vertex="1">
+          <mxGeometry height="30" width="1180" x="190" y="27" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#15803D;" value="Trọng số mô hình: W&lt;sub&gt;k&lt;/sub&gt; lên, W&lt;sub&gt;global&lt;/sub&gt; xuống" vertex="1">
+          <mxGeometry height="30" width="420" x="220" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#0369A1;" value="Chỉ số giám sát / cảnh báo (lên)" vertex="1">
+          <mxGeometry height="30" width="420" x="1170" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontColor=#EA580C;fontStyle=1;" value="···" vertex="1">
+          <mxGeometry height="30" width="80" x="970" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;align=right;verticalAlign=top;spacingRight=20;spacingTop=6;fontSize=16;fontStyle=1;fontColor=#5B21B6;" value="TẦNG 3: XỬ LÝ AI VÀ ỨNG DỤNG" vertex="1">
+          <mxGeometry height="255" width="1500" x="30" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;align=right;verticalAlign=top;spacingRight=20;spacingTop=6;fontSize=16;fontStyle=1;fontColor=#92400E;" value="TẦNG 2: TRUYỀN THÔNG VÀ LƯU TRỮ" vertex="1">
+          <mxGeometry height="215" width="1500" x="30" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=2;align=right;verticalAlign=top;spacingRight=20;spacingTop=6;fontSize=16;fontStyle=1;fontColor=#075985;" value="TẦNG 1: CẢM BIẾN VÀ CỤM NÚT BIÊN (MỖI CỤM LÀ 1 ĐỒ THỊ CON / 1 FLOWER CLIENT)" vertex="1">
+          <mxGeometry height="325" width="1500" x="30" y="658" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Máy chủ Flower (GĐ1)&lt;/b&gt;&lt;br&gt;• SuperLink và ServerApp&lt;br&gt;• Khởi tạo mô hình toàn cục&lt;br&gt;• Chọn K cụm (client) mỗi vòng&lt;br&gt;• Gộp trọng số bằng FedAvg&lt;br&gt;• W = Σ (n&lt;sub&gt;k&lt;/sub&gt;/n) W&lt;sub&gt;k&lt;/sub&gt;&lt;br&gt;• Lặp R vòng đến khi hội tụ&lt;br&gt;• Đánh giá phân tán (FE)" vertex="1">
+          <mxGeometry height="170" width="300" x="60" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Mô hình toàn cục ST-GNN (GĐ1)&lt;/b&gt;&lt;br&gt;• Đồ thị con G&lt;sub&gt;k&lt;/sub&gt;=(V&lt;sub&gt;k&lt;/sub&gt;, E&lt;sub&gt;k&lt;/sub&gt;): các trạm trong cụm k&lt;br&gt;• Ma trận kề A&lt;sub&gt;ij&lt;/sub&gt; = exp(−d&lt;sub&gt;ij&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt;/σ&lt;sup&gt;2&lt;/sup&gt;) (vô hướng)&lt;br&gt;• Lớp không gian: GCN (so sánh GAT)&lt;br&gt;• Lớp thời gian: GRU (so sánh TCN)&lt;br&gt;• Vào N&lt;sub&gt;k&lt;/sub&gt;×L×F, ra N&lt;sub&gt;k&lt;/sub&gt;×H×F&lt;br&gt;• Chỉ số: pH, DO, CODMn, NH4-N&lt;br&gt;• Mặt nạ (mask) cho giá trị thiếu" vertex="1">
+          <mxGeometry height="170" width="400" x="400" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;API và phân quyền (GĐ2)&lt;/b&gt;&lt;br&gt;• FastAPI: REST, WebSocket&lt;br&gt;• Đăng nhập, JWT&lt;br&gt;• Phân quyền theo vai trò&lt;br&gt;• Đọc dự báo và số liệu&lt;br&gt;• Xem trạng thái vòng FL" vertex="1">
+          <mxGeometry height="170" width="280" x="840" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Giao diện web (GĐ2)&lt;/b&gt;&lt;br&gt;• Công dân: bản đồ, dự báo&lt;br&gt;• Cán bộ: ngưỡng, xuất dữ liệu&lt;br&gt;• Quản trị: mô hình, tài khoản&lt;br&gt;• Bản đồ tô màu theo dự báo&lt;br&gt;• Cảnh báo khi vượt ngưỡng" vertex="1">
+          <mxGeometry height="170" width="330" x="1160" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Kênh Flower&lt;/b&gt;&lt;br&gt;• Chỉ gửi trọng số (W&lt;sub&gt;k&lt;/sub&gt;, W&lt;sub&gt;global&lt;/sub&gt;)&lt;br&gt;• Dữ liệu huấn luyện giữ tại cụm&lt;br&gt;• Giao thức: gRPC (HTTP/2 + TLS)&lt;br&gt;• GĐ1: Flower Simulation (Python)" vertex="1">
+          <mxGeometry height="115" width="300" x="60" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Lưu trữ&lt;/b&gt;&lt;br&gt;• TimescaleDB: chỉ số giám sát, dự báo&lt;br&gt;• Model registry: checkpoint W&lt;sub&gt;global&lt;/sub&gt;&lt;br&gt;• Không gom dữ liệu thô để train tập trung&lt;br&gt;• Huấn luyện diễn ra cục bộ tại từng cụm" vertex="1">
+          <mxGeometry height="115" width="390" x="400" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Giao thức IoT (giám sát &amp;amp; nội cụm)&lt;/b&gt;&lt;br&gt;• MQTT broker: nhận chỉ số giám sát / cảnh báo (JSON)&lt;br&gt;• LoRa / LoRaWAN, NB-IoT: kết nối các trạm trong cụm&lt;br&gt;• TLS bảo mật đường truyền&lt;br&gt;• GĐ1: mô phỏng luồng dữ liệu bằng Python" vertex="1">
+          <mxGeometry height="115" width="660" x="830" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Cụm 1 (Flower Client 1): Đồ thị con G&lt;sub&gt;1&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;• Gồm N&lt;sub&gt;1&lt;/sub&gt; trạm quan trắc lân cận (tập đỉnh V&lt;sub&gt;1&lt;/sub&gt;)&lt;br&gt;• Nguồn: Python mô phỏng (GĐ1) / cảm biến thật&lt;br&gt;• Dữ liệu cục bộ D&lt;sub&gt;1&lt;/sub&gt;: pH, DO, CODMn, NH4-N&lt;br&gt;• ST-GNN cục bộ trên G&lt;sub&gt;1&lt;/sub&gt; → trọng số W&lt;sub&gt;1&lt;/sub&gt;&lt;br&gt;• Flower client: gửi W&lt;sub&gt;1&lt;/sub&gt;, nhận W&lt;sub&gt;global&lt;/sub&gt;&lt;br&gt;• MQTT: gửi chỉ số giám sát lên tầng 2" vertex="1">
+          <mxGeometry height="165" width="430" x="60" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Cụm 2 (Flower Client 2): Đồ thị con G&lt;sub&gt;2&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;• Gồm N&lt;sub&gt;2&lt;/sub&gt; trạm quan trắc lân cận (tập đỉnh V&lt;sub&gt;2&lt;/sub&gt;)&lt;br&gt;• Nguồn: Python mô phỏng (GĐ1) / cảm biến thật&lt;br&gt;• Dữ liệu cục bộ D&lt;sub&gt;2&lt;/sub&gt;: pH, DO, CODMn, NH4-N&lt;br&gt;• ST-GNN cục bộ trên G&lt;sub&gt;2&lt;/sub&gt; → trọng số W&lt;sub&gt;2&lt;/sub&gt;&lt;br&gt;• Flower client: gửi W&lt;sub&gt;2&lt;/sub&gt;, nhận W&lt;sub&gt;global&lt;/sub&gt;&lt;br&gt;• MQTT: gửi chỉ số giám sát lên tầng 2" vertex="1">
+          <mxGeometry height="165" width="430" x="550" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontSize=14;fontColor=#1E293B;" value="&lt;b&gt;Cụm K (Flower Client K): Đồ thị con G&lt;sub&gt;K&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;• Gồm N&lt;sub&gt;K&lt;/sub&gt; trạm quan trắc lân cận (tập đỉnh V&lt;sub&gt;K&lt;/sub&gt;)&lt;br&gt;• Nguồn: Python mô phỏng (GĐ1) / cảm biến thật&lt;br&gt;• Dữ liệu cục bộ D&lt;sub&gt;K&lt;/sub&gt;: pH, DO, CODMn, NH4-N&lt;br&gt;• ST-GNN cục bộ trên G&lt;sub&gt;K&lt;/sub&gt; → trọng số W&lt;sub&gt;K&lt;/sub&gt;&lt;br&gt;• Flower client: gửi W&lt;sub&gt;K&lt;/sub&gt;, nhận W&lt;sub&gt;global&lt;/sub&gt;&lt;br&gt;• MQTT: gửi chỉ số giám sát lên tầng 2" vertex="1">
+          <mxGeometry height="165" width="430" x="1040" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=14;fontSize=13;fontColor=#7C2D12;" value="Cạnh vô hướng E&lt;sub&gt;ij&lt;/sub&gt; được xây dựng nội bộ giữa các trạm đo trong cùng cụm k với trọng số a&lt;sub&gt;ij&lt;/sub&gt; = exp(−d&lt;sub&gt;ij&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt;/σ&lt;sup&gt;2&lt;/sup&gt;) theo khoảng cách địa lý.&lt;br&gt;Các cụm độc lập về dữ liệu huấn luyện (không trao đổi vector ẩn giữa các cụm); đường cam biểu diễn liên kết vùng lân cận ở mức mạng lưới." vertex="1">
+          <mxGeometry height="58" width="1430" x="60" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#15803D;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;dashed=1;entryX=-0.003;entryY=0.481;entryDx=0;entryDy=0;entryPerimeter=0;" target="n11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="222.5" as="sourcePoint" />
+            <mxPoint x="396" y="222.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n22" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#475569;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="225" as="sourcePoint" />
+            <mxPoint x="836" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n23" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#475569;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n13" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="225" as="sourcePoint" />
+            <mxPoint x="1156" y="225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n24" edge="1" parent="1" source="n10" style="html=1;rounded=0;edgeStyle=none;strokeColor=#15803D;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="n14" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="392" as="sourcePoint" />
+            <mxPoint x="210" y="498" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n25" edge="1" parent="1" source="n11" style="html=1;rounded=0;edgeStyle=none;strokeColor=#475569;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;exitX=0.299;exitY=1.002;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.305;entryY=0.016;entryDx=0;entryDy=0;entryPerimeter=0;" target="n15" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="390" as="sourcePoint" />
+            <mxPoint x="520" y="498" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n26" edge="1" parent="1" source="n12" style="html=1;rounded=0;edgeStyle=none;strokeColor=#475569;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.77;entryY=-0.024;entryDx=0;entryDy=0;entryPerimeter=0;" target="n15" value="">
+          <mxGeometry relative="1" x="0.3333" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="412" />
+              <mxPoint x="700" y="412" />
+            </Array>
+            <mxPoint x="980" y="392" as="sourcePoint" />
+            <mxPoint x="700" y="498" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n27" edge="1" parent="1" source="n16" style="html=1;rounded=0;edgeStyle=none;strokeColor=#0369A1;strokeWidth=2;endArrow=classic;startArrow=none;endFill=1;startFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="826" y="502" as="sourcePoint" />
+            <mxPoint x="790" y="502" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n28" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#15803D;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="656" as="sourcePoint" />
+            <mxPoint x="210" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n29" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#0369A1;strokeWidth=2;endArrow=classic;startArrow=none;endFill=1;startFill=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1160" y="656" as="sourcePoint" />
+            <mxPoint x="1160" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n30" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#EA580C;strokeWidth=3;endArrow=classic;startArrow=classic;endFill=1;startFill=1;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="494" y="810" as="sourcePoint" />
+            <mxPoint x="546" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n31" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#EA580C;strokeWidth=3;endArrow=classic;startArrow=classic;endFill=1;startFill=1;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="984" y="810" as="sourcePoint" />
+            <mxPoint x="1036" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n32" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;align=left;verticalAlign=top;spacingLeft=20;spacingTop=8;fontSize=16;fontStyle=1;fontColor=#0F172A;" value="Chú giải" vertex="1">
+          <mxGeometry height="130" width="1500" x="30" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="n33" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#0369A1;strokeWidth=2;endArrow=classic;startArrow=none;endFill=1;startFill=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="1078" as="sourcePoint" />
+            <mxPoint x="125" y="1078" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n34" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#1E293B;" value="Chỉ số giám sát / cảnh báo (MQTT, LoRa)" vertex="1">
+          <mxGeometry height="28" width="280" x="140" y="1064" as="geometry" />
+        </mxCell>
+        <mxCell id="n35" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#15803D;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="875" y="1078" as="sourcePoint" />
+            <mxPoint x="945" y="1078" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n36" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#1E293B;" value="Trọng số mô hình (Flower / gRPC)" vertex="1">
+          <mxGeometry height="28" width="230" x="960" y="1064" as="geometry" />
+        </mxCell>
+        <mxCell id="n37" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#EA580C;strokeWidth=3;endArrow=classic;startArrow=classic;endFill=1;startFill=1;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="1078" as="sourcePoint" />
+            <mxPoint x="510" y="1078" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n38" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#1E293B;" value="Liên kết vùng lân cận (cạnh E&lt;sub&gt;ij&lt;/sub&gt; nội cụm)" vertex="1">
+          <mxGeometry height="28" width="310" x="525" y="1064" as="geometry" />
+        </mxCell>
+        <mxCell id="n39" edge="1" parent="1" style="html=1;rounded=0;edgeStyle=none;strokeColor=#475569;strokeWidth=2;endArrow=classic;startArrow=classic;endFill=1;startFill=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="1078" as="sourcePoint" />
+            <mxPoint x="1290" y="1078" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n40" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#1E293B;" value="Đọc, ghi, truy vấn nội bộ" vertex="1">
+          <mxGeometry height="28" width="180" x="1305" y="1064" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

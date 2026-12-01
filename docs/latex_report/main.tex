@@ -1,0 +1,106 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage{geometry}
+\geometry{top=2.5cm,bottom=2.5cm,left=3cm,right=2cm}
+\setlength{\headheight}{15pt}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{0B3B4A}
+\definecolor{teal}{HTML}{168C8C}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\bfseries\color{navy}\Huge}{\chaptername\ \thechapter}{12pt}{}
+\titleformat{\section}{\bfseries\color{teal}\Large}{\thesection}{0.7em}{}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\fancyhead[L]{AIoT Water Quality Prediction}\fancyhead[R]{Giai đoạn 1}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình}
+\renewcommand{\listtablename}{Danh sách bảng}
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+{\bfseries\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}\vspace{2.2cm}
+
+{\Large\bfseries\color{navy} BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH\\[0.3cm]
+GIAI ĐOẠN 1}\vspace{1.5cm}
+
+{\LARGE\bfseries XÂY DỰNG HỆ THỐNG AIoT SỬ DỤNG\\
+GRAPH NEURAL NETWORKS CHO DỰ BÁO\\
+CHẤT LƯỢNG NƯỚC}\vspace{0.6cm}
+
+\textit{AIoT-Based Water Quality Prediction Using Graph Neural Networks}\vfill
+\begin{tabular}{ll}
+Sinh viên: & Nguyễn Ngọc Phú -- MSSV 2212588\\
+Giảng viên hướng dẫn: & Nguyễn Quang Hùng\\
+Mã đề tài: & HK261-DAGD1-049\\
+Giai đoạn: & Đồ án chuyên ngành giai đoạn 1
+\end{tabular}
+\vfill
+Thành phố Hồ Chí Minh, 2026
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{Lời cảm ơn}
+Tôi xin chân thành cảm ơn giảng viên hướng dẫn Nguyễn Quang Hùng đã định hướng đề tài và cung cấp các tài liệu liên quan đến AIoT, dự báo chất lượng nước, Graph Neural Networks và Federated Learning. Tôi cũng cảm ơn các nguồn dữ liệu và tài liệu kỹ thuật đã hỗ trợ quá trình xây dựng nguyên mẫu.
+
+\chapter*{Lời cam đoan}
+Tôi cam đoan báo cáo này trình bày quá trình thực hiện đồ án chuyên ngành giai đoạn 1 dưới sự hướng dẫn của giảng viên Nguyễn Quang Hùng. Các kết quả thực nghiệm được lấy từ dataset và mã nguồn đã cung cấp. Những nội dung chưa được thực nghiệm hoàn chỉnh được ghi rõ trong phần giới hạn và hướng phát triển.
+
+\chapter*{Tóm tắt}
+Báo cáo trình bày nguyên mẫu AIoT dự báo chất lượng nước bằng ST-GNN và học liên kết. Dataset Trung Quốc có 336.293 bản ghi từ 2.384 trạm trong giai đoạn 1980--2022. Pipeline chọn pH, DO, CODMn và NH4N; xử lý giá trị dưới giới hạn phát hiện; chuyển dữ liệu sang tuần; tạo cửa sổ 8 tuần để dự báo tuần kế tiếp. Đồ thị k-NN địa lý được đưa vào Graph Convolution, sau đó GRU học động lực thời gian. Trên 516 cửa sổ và 149 trạm, ST-GNN đạt MAE 0,3336, RMSE 0,5180 và $R^2$ 0,4973; GRU đạt 0,4620, 0,7004 và 0,0810. Mô phỏng FedAvg với 3 client trong 10 vòng làm mean local loss giảm từ 1,3830 xuống 1,2318.
+
+\textbf{Từ khóa:} AIoT; GNN; ST-GNN; dự báo chuỗi thời gian; chất lượng nước; Federated Learning; FedAvg.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage\pagenumbering{arabic}
+
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_data}
+\input{chapters/04_design}
+\input{chapters/05_method}
+\input{chapters/06_results}
+\input{chapters/07_discussion}
+\input{chapters/08_conclusion}
+
+\begin{thebibliography}{9}
+\bibitem{flower2026} Flower Labs, ``What is Federated Learning?'', Flower Framework Documentation, 2026. \url{https://flower.ai/docs/framework/tutorial-series-what-is-federated-learning.html}
+\bibitem{mcmahan2017} B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. Agüera y Arcas, ``Communication-Efficient Learning of Deep Networks from Decentralized Data,'' AISTATS, 2017.
+\bibitem{gd2} ``AI Model and Application for Surface Water Quality Data Forecasting System,'' báo cáo giai đoạn 2 được cung cấp làm tài liệu tham khảo, 2025.
+\bibitem{irrigation} Y. E. Kunt, ``Development of a Smart Autonomous Irrigation System Using IoT and AI,'' arXiv:2506.11835, 2025. \url{https://arxiv.org/abs/2506.11835}
+\bibitem{watermonitor} A2PK, ``Water Quality Monitoring System,'' GitHub repository. \url{https://github.com/A2PK/Capstone_project}
+\end{thebibliography}
+
+\appendix
+\chapter{Hướng dẫn chạy}
+\begin{lstlisting}[language=bash]
+python -m src.data_pipeline --input data/raw/full_dataset.csv --output data/processed
+python -m src.train --data-dir data/processed --model stgnn --epochs 20
+python -m src.train --data-dir data/processed --model gru --epochs 20
+python -m src.federated --data-dir data/processed --rounds 10 --clients 3 --local-epochs 1
+uvicorn src.api:app --reload
+\end{lstlisting}
+
+\end{document}

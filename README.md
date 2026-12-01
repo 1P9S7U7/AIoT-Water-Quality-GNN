@@ -22,12 +22,13 @@ Trong mô phỏng FedAvg với 3 client và 10 vòng, mean local loss giảm t�
 ```text
 AIoT-049/
 ├── data/
-│   ├── raw/              
-│   └── processed/          
-├── dashboard/               
-├── docs/                    
-├── reports/latex_report/    
-├── results/                 
+│   ├── raw/                 # dataset local, không commit lên GitHub
+│   └── processed/           # metadata và artifact nhỏ; file NPZ lớn bị ignore
+├── dashboard/               # dashboard HTML nguyên mẫu
+├── docs/
+│   ├── architecture/        # sơ đồ kiến trúc draw.io/XML
+│   └── latex_report/        # source LaTeX, không gồm PDF build
+├── results/                 # metrics/history JSON; checkpoint bị ignore
 ├── src/
 │   ├── data_pipeline.py
 │   ├── models.py
@@ -112,7 +113,7 @@ xelatex main.tex
 
 ## Giới hạn và công việc tiếp theo
 
-Metric hiện tại là scaled metrics, chưa phải sai số theo đơn vị gốc. Client FedAvg hiện được chia theo cửa sổ dữ liệu, chưa hoàn toàn tương ứng với các đồ thị con địa lý trong kiến trúc mục tiêu. Cần bổ sung đánh giá global checkpoint FedAvg trên test set, metric theo từng chỉ số, inverse transform, nhiều seed và chia client theo cụm địa lý.
+Metric hiện tại là scaled metrics, chưa phải sai số theo đơn vị gốc. Client FedAvg hiện được chia theo cửa sổ dữ liệu, chưa hoàn toàn tương ứng với các đồ thị con địa lý trong kiến trúc mục tiêu. Mã nguồn federated.py đã có logic tạo fedavg_metrics.json sau khi chạy; môi trường phát triển cần PyTorch để sinh file này. Cần bổ sung metric theo từng chỉ số, inverse transform, nhiều seed và chia client theo cụm địa lý.
 
 ## Tái lập kết quả
 

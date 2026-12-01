@@ -1,0 +1,26 @@
+\chapter{Khảo sát và phân tích dữ liệu}
+\section{Cấu trúc dataset}
+Mỗi dòng là một chỉ số tại một trạm vào một ngày. Dataset có 336.293 dòng, 2.384 trạm, 1.405 ngày, từ 07/01/1980 đến 01/08/2022. Bốn biến lõi là pH, DO, CODMn và NH4N.
+
+\begin{table}[H]\centering\caption{Tóm tắt dataset}\begin{tabular}{llll}\toprule
+Thuộc tính & Giá trị & Thuộc tính & Giá trị\\\midrule
+Số bản ghi & 336.293 & Số trạm & 2.384\\
+Ngày quan sát & 1.405 & Khoảng thời gian & 1980--2022\\
+Biến lõi & pH, DO, CODMn, NH4N & Giá trị $<$ DL & 3.486\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Tiền xử lý}
+\begin{itemize}
+\item Lọc bốn biến lõi.
+\item Chuyển $<$ DL thành missing.
+\item Gom ngày thành tuần và pivot theo trạm.
+\item Chọn trạm có tối thiểu 40 mốc đầy đủ: 149 trạm.
+\item Nội suy trong miền quan sát theo từng trạm.
+\item Fit scaler trên train, tạo cửa sổ $L=8$.
+\end{itemize}
+
+\section{Lựa chọn trạm}
+Trạm 132 có 458 mẫu đầy đủ bốn chỉ số và là trạm nổi bật trong tài liệu giai đoạn 2. Tuy nhiên, giai đoạn 1 giữ 149 trạm đủ dữ liệu để thành phần đồ thị có ý nghĩa. Các ngoại lai không bị xóa tự động vì có thể biểu diễn sự kiện bất thường.
+
+\section{Tính không đều theo thời gian}
+Khoảng cách giữa các lần đo không đồng nhất, dù trung vị xấp xỉ 7 ngày. Vì vậy dữ liệu được gọi là chuỗi quan trắc tuần đã căn chỉnh, không phải dữ liệu cảm biến liên tục theo phút hoặc giờ.

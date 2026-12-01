@@ -1,0 +1,20 @@
+\chapter{Cơ sở lý thuyết}
+\section{Dự báo chuỗi thời gian đa biến}
+Gọi $x_t$ là vector bốn chỉ số tại tuần $t$. Với $L=8$, mô hình học $f(X_{t-8:t})\rightarrow x_{t+1}$. Dữ liệu được chia tuần tự 80\% train và 20\% test để tập test đại diện cho tương lai, tránh rò rỉ thông tin.
+
+\section{Đồ thị địa lý}
+$G=(V,E)$, trong đó mỗi đỉnh là một trạm. Khoảng cách Haversine được dùng để chọn $k=5$ láng giềng. Trọng số Gaussian được tính bởi:
+\begin{equation}
+a_{ij}=\exp\left(-\frac{d_{ij}^{2}}{\sigma^{2}}\right).
+\end{equation}
+Ma trận được đối xứng hóa và đặt đường chéo bằng 1.
+
+\section{ST-GNN}
+Graph Convolution tổng hợp đặc trưng theo chiều node. Sau lớp không gian, mỗi chuỗi của từng node được đưa qua GRU. Hidden state cuối cùng qua linear head để dự báo bốn biến. Nhờ vậy mô hình học cả tương quan không gian và phụ thuộc thời gian.
+
+\section{Federated Learning}
+Server khởi tạo global model, chọn client, gửi trọng số, client huấn luyện cục bộ, gửi cập nhật, server tính FedAvg:
+\begin{equation}
+W_{global}=\sum_k\frac{n_k}{n}W_k.
+\end{equation}
+Dữ liệu thô được giữ tại client trong kiến trúc mục tiêu.

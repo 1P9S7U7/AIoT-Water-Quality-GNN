@@ -1,0 +1,11 @@
+\chapter{Kết luận}
+Giai đoạn 1 đã tạo nền tảng tái lập cho AIoT dự báo chất lượng nước bằng GNN. Dataset thật đã được xử lý; ST-GNN vượt GRU trong thử nghiệm; FedAvg mô phỏng có xu hướng hội tụ. Các giới hạn đã được nêu minh bạch để làm cơ sở triển khai Flower, client theo cụm và đánh giá toàn diện ở giai đoạn sau.
+
+\section*{Phụ lục: lệnh chạy}
+\begin{lstlisting}[language=bash]
+python -m src.data_pipeline --input data/raw/full_dataset.csv --output data/processed
+python -m src.train --data-dir data/processed --model stgnn --epochs 20
+python -m src.train --data-dir data/processed --model gru --epochs 20
+python -m src.federated --data-dir data/processed --rounds 10 --clients 3 --local-epochs 1
+uvicorn src.api:app --reload
+\end{lstlisting}

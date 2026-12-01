@@ -1,0 +1,17 @@
+\chapter{Giới thiệu}
+\section{Bối cảnh}
+Chất lượng nước biến thiên theo thời gian và chịu ảnh hưởng của không gian. Các trạm gần nhau có thể chịu cùng dòng chảy, mùa vụ hoặc nguồn ô nhiễm. Dự báo chỉ dùng lịch sử một trạm bỏ qua thông tin lân cận; gom dữ liệu thô về server lại không phản ánh AIoT phân tán. Đề tài kết hợp GNN với học liên kết để giải quyết hai chiều này.
+
+\section{Vấn đề và mục tiêu}
+Bài toán là dự báo đồng thời bốn chỉ số pH, DO, CODMn và NH4N từ tám tuần trước đó cho tuần kế tiếp. Mục tiêu là xây pipeline tái lập, biểu diễn trạm thành đồ thị, huấn luyện ST-GNN, so sánh GRU và kiểm chứng FedAvg qua ba client.
+\begin{itemize}
+\item Đọc, làm sạch và chuẩn hóa dataset Trung Quốc.
+\item Xây đồ thị k-NN theo khoảng cách địa lý.
+\item Huấn luyện Graph Convolution kết hợp GRU.
+\item Đánh giá bằng MAE, RMSE và $R^2$ trên tập test theo thời gian.
+\item Mô phỏng FL và lưu checkpoint/history.
+\item Chuẩn bị API/dashboard cho giai đoạn 1.
+\end{itemize}
+
+\section{Phạm vi và đóng góp}
+Giai đoạn 1 là nguyên mẫu nghiên cứu. MQTT, LoRa, TimescaleDB, JWT và Flower deployment được mô tả trong kiến trúc nhưng chưa tuyên bố đã triển khai phần cứng. Đóng góp chính là pipeline dữ liệu thật, mô hình ST-GNN chạy được, baseline có thể so sánh, mô phỏng FedAvg và cấu trúc demo.

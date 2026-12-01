@@ -1,0 +1,27 @@
+\chapter{Phân tích yêu cầu và thiết kế hệ thống}
+\section{Yêu cầu chức năng}
+\begin{itemize}
+\item Tạo artifact tiền xử lý từ CSV.
+\item Xây ma trận kề và tensor $X,y$.
+\item Huấn luyện ST-GNN/GRU từ command line.
+\item Lưu metric/checkpoint.
+\item Mô phỏng ba client và FedAvg.
+\item API trả health, metadata, stations, metrics.
+\item Dashboard minh họa trạng thái mô hình.
+\end{itemize}
+
+\section{Kiến trúc ba tầng}
+Tầng biên chứa cụm trạm và dữ liệu cục bộ. Tầng truyền thông/lưu trữ chuyển trọng số, chỉ số và checkpoint. Tầng AI/ứng dụng gồm server FL, ST-GNN, API và giao diện. Sơ đồ gốc mô tả Flower Server, đồ thị con $G_k$, MQTT và TimescaleDB; nguyên mẫu tập trung vào pipeline và mô phỏng.
+
+\section{Module phần mềm}
+\begin{table}[H]\centering\caption{Các module chính}\begin{tabular}{llll}\toprule
+Module & Vai trò & Đầu vào & Đầu ra\\\midrule
+data\_pipeline.py & Làm sạch, pivot, graph & CSV & NPZ/JSON/CSV\\
+models.py & ST-GNN, GRU & Tensor/A & Prediction\\
+train.py & Centralized train & NPZ & PT/metrics\\
+federated.py & FedAvg simulation & NPZ & PT/history\\
+api.py & REST demo & Artifacts & JSON\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Luồng dữ liệu}
+CSV được đặt tại data/raw, pipeline tạo data/processed, train đọc NPZ, federation chia dữ liệu thành client, server tổng hợp state và API đọc artifacts. Cấu trúc module tách biệt giúp thay mô phỏng bằng Flower Simulation ở giai đoạn sau.

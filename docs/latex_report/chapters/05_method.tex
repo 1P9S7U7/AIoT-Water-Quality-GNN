@@ -1,0 +1,18 @@
+\chapter{Phương pháp xây dựng mô hình}
+\section{Thiết lập}
+\begin{table}[H]\centering\caption{Cấu hình thực nghiệm}\begin{tabular}{llll}\toprule
+Tham số & Giá trị & Tham số & Giá trị\\\midrule
+Lookback & 8 tuần & Horizon & 1 tuần\\
+Trạm & 149 & Windows & 516\\
+Train/Test & 412/104 & Client & 3\\
+Graph & k-NN=5 & Epoch & 20 centralized\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Mô hình}
+Input $X$ có dạng $B\times T\times N\times F$. GraphConv truyền thông tin theo $A$ và biến đổi tuyến tính. Tensor sau đó đổi thành các chuỗi $B\times N\times T\times H$, đưa qua GRU. Head tuyến tính trả về $B\times N\times F$. MSE được tối ưu bằng Adam với learning rate $10^{-3}$. Baseline GRU lấy trung bình các node rồi chỉ học chiều thời gian.
+
+\section{Đánh giá}
+MAE là sai số tuyệt đối trung bình; RMSE phạt sai số lớn; $R^2$ đo tỷ lệ biến thiên giải thích được. Kết quả hiện tại tính trên không gian chuẩn hóa, phù hợp so sánh tương đối nhưng chưa phải sai số theo mg/l hoặc pH.
+
+\section{FedAvg}
+Mỗi vòng, ba client nhận global state, local train một epoch, trả state. Server trung bình có trọng số theo số cửa sổ. Mean local loss được ghi theo vòng. Đây là kiểm chứng logic trước khi tích hợp Flower runtime.
