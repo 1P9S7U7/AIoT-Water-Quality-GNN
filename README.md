@@ -2,9 +2,6 @@
 
 Đồ án chuyên ngành giai đoạn 1 — HK261-DAGD1-049.
 
-Sinh viên: Nguyễn Ngọc Phú (2212588)  
-Giảng viên hướng dẫn: Nguyễn Quang Hùng
-
 ## Mục tiêu
 
 Xây dựng nguyên mẫu dự báo chất lượng nước theo tuần bằng ST-GNN (Graph Convolution + GRU), sử dụng bốn chỉ số `pH`, `DO`, `CODMn`, `NH4N`, đồng thời mô phỏng Federated Learning với FedAvg trên ba client.
@@ -25,12 +22,12 @@ Trong mô phỏng FedAvg với 3 client và 10 vòng, mean local loss giảm t�
 ```text
 AIoT-049/
 ├── data/
-│   ├── raw/                 # dataset local, không commit lên GitHub
-│   └── processed/           # metadata và artifact nhỏ; file NPZ lớn bị ignore
-├── dashboard/               # dashboard HTML nguyên mẫu
-├── docs/                    # báo cáo/ghi chú nếu bổ sung
-├── reports/latex_report/    # source LaTeX và PDF báo cáo nếu copy vào đây
-├── results/                 # metrics/history JSON; checkpoint bị ignore
+│   ├── raw/              
+│   └── processed/          
+├── dashboard/               
+├── docs/                    
+├── reports/latex_report/    
+├── results/                 
 ├── src/
 │   ├── data_pipeline.py
 │   ├── models.py
