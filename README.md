@@ -18,7 +18,7 @@ Pipeline chạy trên dữ liệu thật và tạo 516 cửa sổ thời gian, m
 
 Trong lần chạy seed 42 với 60 epochs centralized và ngân sách tương đương FedAvg (20 rounds × 3 local epochs), ST-GNN residual đạt R² scaled 0.7911, nhỉnh hơn GRU 0.7889. FedAvg ST-GNN đạt 0.7934. Chênh lệch nhỏ nên chưa đủ kết luận GraphConv luôn tốt hơn; cần nhiều seed và ablation để xác nhận độ bền.
 
-FedAvg dùng 20 vòng, 3 local epoch, mini-batch 32 và client theo subgraph địa lý. Mean local loss giảm từ 4.1334 ở vòng 1 xuống 1.8914 ở vòng 20; giá trị thấp nhất là 1.8674 ở vòng 19. Checkpoint global có R² scaled 0.7934 trên test mask.
+FedAvg dùng 20 vòng, 3 local epoch, mini-batch 32 và client theo subgraph địa lý. Mean local loss giảm từ 2.8686 ở vòng 1 xuống 1.1327 ở vòng 20; giá trị thấp nhất là 1.1264 ở vòng 19. Checkpoint global có R² scaled 0.7934 trên test mask.
 
 ## Cấu trúc repository
 
@@ -99,4 +99,4 @@ Source LaTeX nằm trong `docs/latex_report/`. Các bảng kết quả cần đ�
 
 ## Giới hạn
 
-Kết quả hiện tại chỉ là một seed. ST-GNN chưa vượt GRU trong lần chạy mới; cần chạy nhiều seed, thêm persistence baseline, kiểm tra phân bố thiếu theo từng trạm/chỉ số, và cân nhắc ổn định FedAvg do loss giữa các vòng còn dao động. Flower runtime chính thức và cảnh báo theo QCVN vẫn là hướng phát triển tiếp theo.
+Kết quả hiện tại chỉ là một seed. ST-GNN chỉ nhỉnh hơn GRU một khoảng nhỏ trên seed 42; cần chạy nhiều seed và thêm persistence baseline để kiểm chứng độ ổn định. Flower runtime chính thức và cảnh báo theo QCVN vẫn là hướng phát triển tiếp theo.
