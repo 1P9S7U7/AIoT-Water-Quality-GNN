@@ -12,24 +12,58 @@ def fedavg(states, weights):
 
 def evaluate(model, X, y, adj):
     model.eval()
+
     with torch.no_grad():
         pred = model(X, adj).cpu().numpy()
         true = y.cpu().numpy()
+
     pred_flat = pred.reshape(-1, pred.shape[-1])
     true_flat = true.reshape(-1, true.shape[-1])
+
     err = pred_flat - true_flat
-    mse = np.mean(err ** 2)
-    mae = float(np.mean(np.abs(err)))
-    rmse = float(np.sqrt(mse))
-    denom = np.sum((true_flat - true_flat.mean(axis=0)) ** 2)
-    r2_per_feature = 1.0 - np.sum(err ** 2, axis=0) / np.maximum(denom, 1e-12)
+
+    mae_per_feature = np.mean(np.abs(err), axis=0)
+    rmse_per_feature = np.sqrt(np.mean(err ** 2, axis=0))
+
+    ss_res = np.sum(err ** 2, axis=0)
+    ss_tot = np.sum(
+        (true_flat - true_flat.mean(axis=0)) ** 2,
+        axis=0,
+    )
+
+    ss_tot_safe = np.maximum(ss_tot, 1e-12)
+
+    r2_per_feature = 1.0 - ss_res / ss_tot_safe
+
+    # Global variance-weighted R2:
+    # tính trực tiếp từ tổng SSE và tổng SST,
+    # tránh lỗi broadcast/average theo từng feature.
+    r2_weighted = float(
+        1.0 - np.sum(ss_res) / np.sum(ss_tot_safe)
+    )
+
     return {
         "model": "fedavg_stgnn",
-        "mae_scaled": mae,
-        "rmse_scaled": rmse,
-        "r2_scaled": float(np.average(r2_per_feature, weights=np.maximum(denom, 1e-12))),
-        "r2_per_feature_scaled": r2_per_feature.tolist(),
-        "features": ["pH", "DO", "CODMn", "NH4N"],
+        "mae_scaled": float(np.mean(mae_per_feature)),
+        "rmse_scaled": float(
+            np.sqrt(np.mean(err ** 2))
+        ),
+        "r2_scaled": r2_weighted,
+        "features": [
+            "pH",
+            "DO",
+            "CODMn",
+            "NH4N",
+        ],
+        "mae_per_feature_scaled": (
+            mae_per_feature.tolist()
+        ),
+        "rmse_per_feature_scaled": (
+            rmse_per_feature.tolist()
+        ),
+        "r2_per_feature_scaled": (
+            r2_per_feature.tolist()
+        ),
         "n_test": int(len(X)),
     }
 
