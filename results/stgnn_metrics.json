@@ -1,0 +1,9 @@
+{
+  "model": "stgnn",
+  "epochs": 20,
+  "test_mae_scaled": 0.33362457156181335,
+  "test_rmse_scaled": 0.5179990100795905,
+  "test_r2_scaled": 0.4972943961620331,
+  "n_train": 412,
+  "n_test": 104
+}

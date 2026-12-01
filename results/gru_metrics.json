@@ -1,0 +1,9 @@
+{
+  "model": "gru",
+  "epochs": 20,
+  "test_mae_scaled": 0.46202361583709717,
+  "test_rmse_scaled": 0.7003760962354287,
+  "test_r2_scaled": 0.08099376410245895,
+  "n_train": 412,
+  "n_test": 104
+}
