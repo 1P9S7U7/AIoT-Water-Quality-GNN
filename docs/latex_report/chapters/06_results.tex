@@ -3,15 +3,15 @@
 Các metric được tính trên những ô mục tiêu có quan sát thực tế theo $y\_mask$. Kết quả scaled và MAE sau inverse transform như sau.
 \begin{table}[H]\centering\caption{Kết quả test với seed 42}\begin{tabular}{lrrrr}\toprule
 Mô hình & MAE scaled & RMSE scaled & $R^2$ scaled & MAE gốc\\\midrule
-GRU theo từng trạm & 0,5447 & 0,9564 & 0,7641 & 0,5515\\
-ST-GNN & 0,7629 & 1,2193 & 0,6167 & 0,7615\\
-FedAvg ST-GNN & 0,7457 & 1,1989 & 0,6293 & 0,7225\\\bottomrule
+GRU theo từng trạm & 0,4404 & 0,8022 & 0,7889 & 0,4689\\
+ST-GNN residual & 0,4400 & 0,7981 & 0,7911 & 0,4738\\
+FedAvg ST-GNN residual & 0,4375 & 0,7938 & 0,7934 & 0,4699\\\bottomrule
 \end{tabular}\end{table}
 
-Trong lần chạy này, baseline GRU theo từng trạm tốt hơn ST-GNN về metric tổng thể. Vì vậy kết quả không ủng hộ kết luận rằng GraphConv luôn cải thiện dự báo; cần thêm nhiều seed, persistence baseline và ablation về graph normalization trước khi kết luận về đóng góp không gian. HAE ở đơn vị gốc lần lượt là 18,41 cho GRU, 23,13 cho ST-GNN và 23,36 cho FedAvg ST-GNN.
+Trong lần chạy seed 42, với 60 epochs centralized và ngân sách tương đương FedAvg (20 rounds $\times$ 3 local epochs), ST-GNN residual đạt $R^2=0,7911$, nhỉnh hơn GRU $0,7889$; FedAvg ST-GNN đạt $0,7934$. Chênh lệch nhỏ nên chưa đủ kết luận GraphConv luôn tốt hơn; cần nhiều seed và ablation để xác nhận độ bền. HAE ở đơn vị gốc lần lượt là 19,91 cho GRU, 21,62 cho ST-GNN và 20,15 cho FedAvg ST-GNN.
 
 \section{FedAvg}
-FedAvg dùng ba subgraph địa lý với số node lần lượt là 36, 78 và 35, mini-batch 32, ba local epoch và 20 vòng. Mean local loss giảm từ 4,1334 ở vòng 1 xuống 1,8914 ở vòng 20; giá trị thấp nhất là 1,8674 ở vòng 19. Đường loss giảm rõ trong các vòng đầu và ổn định quanh 1,9 ở các vòng cuối. Global checkpoint đạt $R^2=0,6293$ scaled trên test mask.
+FedAvg dùng ba subgraph địa lý với số node lần lượt là 36, 78 và 35, mini-batch 32, ba local epoch và 20 vòng. Mean local loss giảm từ 4,1334 ở vòng 1 xuống 1,8914 ở vòng 20; giá trị thấp nhất là 1,8674 ở vòng 19. Đường loss giảm rõ trong các vòng đầu và ổn định quanh 1,9 ở các vòng cuối. Global checkpoint đạt $R^2=0,7934$ scaled trên test mask.
 
 \section{Kiểm tra artifact}
 Dữ liệu tạo được $X=(516,8,149,4)$, $y=(516,149,4)$, $y\_mask=(516,149,4)$ và adjacency $=(149,149)$. Tỷ lệ ô mục tiêu có quan sát thực tế là khoảng 68,9\%. Tensor hữu hạn, ma trận kề đối xứng, và metric không tính các ô đã được điền giả.

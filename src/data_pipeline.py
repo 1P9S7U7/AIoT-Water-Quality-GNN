@@ -60,7 +60,7 @@ def _fill_train_then_forward(arr: np.ndarray, observed: np.ndarray, split_date: 
     return filled
 
 
-def prepare(path: str, out: str, min_complete: int = 40, k: int = 5, lookback: int = 8):
+def prepare(path: str, out: str, min_complete: int = 40, k: int = 5, max_distance_km: float = 150.0, lookback: int = 8):
     outp = Path(out)
     outp.mkdir(parents=True, exist_ok=True)
     df = load_long(path)
@@ -85,14 +85,19 @@ def prepare(path: str, out: str, min_complete: int = 40, k: int = 5, lookback: i
     arr = wide[FEATURES].to_numpy(dtype=np.float32).reshape(len(dates), len(station_ids), len(FEATURES)).copy()
     observed = np.isfinite(arr)
     valid = observed.all(axis=2)
-    date_split = max(lookback + 1, int(len(dates) * 0.8))
+    eligible_targets = [
+        t for t in range(lookback, len(dates))
+        if valid[t - lookback : t + 1].mean() >= 0.25
+    ]
+    split_idx = int(len(eligible_targets) * 0.8)
+    # Use the same target-window boundary for train filling, scaler fitting,
+    # and the serialized train_end index.
+    date_split = eligible_targets[split_idx] if split_idx < len(eligible_targets) else len(dates)
     arr = _fill_train_then_forward(arr, observed, date_split)
     scaler = StandardScaler().fit(arr[:date_split].reshape(-1, len(FEATURES)))
     scaled = scaler.transform(arr.reshape(-1, len(FEATURES))).reshape(arr.shape).astype(np.float32)
     x, y, y_mask, times = [], [], [], []
-    for t in range(lookback, len(dates)):
-        if valid[t - lookback : t + 1].mean() < 0.25:
-            continue
+    for t in eligible_targets:
         x.append(scaled[t - lookback : t])
         y.append(scaled[t])
         y_mask.append(observed[t])
@@ -100,14 +105,16 @@ def prepare(path: str, out: str, min_complete: int = 40, k: int = 5, lookback: i
     x = np.asarray(x, np.float32)
     y = np.asarray(y, np.float32)
     y_mask = np.asarray(y_mask, bool)
-    split_idx = int(len(x) * 0.8)
     dist = np.zeros((len(stations), len(stations)), dtype=np.float32)
     la, lo = stations.lat.to_numpy(), stations.lon.to_numpy()
     for i in range(len(stations)):
         dist[i] = haversine_km(la[i], lo[i], la, lo)
     adj = np.zeros_like(dist)
     for i in range(len(stations)):
-        nn = np.argsort(dist[i])[1 : k + 1]
+        candidates = np.where((dist[i] > 0) & (dist[i] <= max_distance_km))[0]
+        if len(candidates) == 0:
+            continue
+        nn = candidates[np.argsort(dist[i, candidates])[:k]]
         sigma = np.median(dist[i, nn]) + 1e-6
         adj[i, nn] = np.exp(-(dist[i, nn] ** 2) / (sigma**2))
     adj = np.maximum(adj, adj.T)
@@ -134,8 +141,9 @@ def prepare(path: str, out: str, min_complete: int = 40, k: int = 5, lookback: i
         "test_windows": int(len(x) - split_idx),
         "min_complete": min_complete,
         "knn": k,
+        "max_distance_km": max_distance_km,
         "mask": "y_mask marks measured target cells before filling",
-        "split_policy": "train interpolation + train median; test forward-fill from past only",
+        "split_policy": "target-window split; train interpolation + train median; test forward-fill from past only",
     }
     (outp / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     pd.DataFrame({"station_id": station_ids, "latitude": la, "longitude": lo, "complete_count": selected.loc[station_ids].to_numpy()}).to_csv(outp / "stations.csv", index=False)
@@ -148,6 +156,7 @@ if __name__ == "__main__":
     ap.add_argument("--output", required=True)
     ap.add_argument("--min-complete", type=int, default=40)
     ap.add_argument("--knn", type=int, default=5)
+    ap.add_argument("--max-distance-km", type=float, default=150.0)
     ap.add_argument("--lookback", type=int, default=8)
     a = ap.parse_args()
-    prepare(a.input, a.output, a.min_complete, a.knn, a.lookback)
+    prepare(a.input, a.output, a.min_complete, a.knn, a.max_distance_km, a.lookback)

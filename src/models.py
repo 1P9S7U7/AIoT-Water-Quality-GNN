@@ -15,10 +15,9 @@ class GraphConv(nn.Module):
     def forward(self, x: torch.Tensor, adj: torch.Tensor) -> torch.Tensor:
         if adj.ndim != 2 or adj.shape[0] != adj.shape[1]:
             raise ValueError("adj must be a square [N, N] matrix")
-        # Add self-loops and normalize once per forward call. This also keeps
-        # old processed artifacts compatible while preventing degree scaling.
+        # The processed adjacency already contains self-loops. Do not add a
+        # second identity matrix here; normalize the supplied graph exactly once.
         a = adj.to(device=x.device, dtype=x.dtype)
-        a = a + torch.eye(a.shape[0], device=a.device, dtype=a.dtype)
         degree = a.sum(dim=1).clamp_min(1e-12)
         inv_sqrt = degree.rsqrt()
         normalized = inv_sqrt[:, None] * a * inv_sqrt[None, :]
@@ -30,14 +29,17 @@ class STGNN(nn.Module):
     def __init__(self, features: int = 4, hidden: int = 32, horizon: int = 1):
         super().__init__()
         self.gcn = GraphConv(features, hidden)
-        self.gru = nn.GRU(hidden, hidden, batch_first=True)
+        # Preserve the station-local signal alongside spatial aggregation.
+        # This residual path prevents graph mixing from erasing local dynamics.
+        self.gru = nn.GRU(features + hidden, hidden, batch_first=True)
         self.head = nn.Linear(hidden, features * horizon)
         self.horizon = horizon
 
     def forward(self, x: torch.Tensor, adj: torch.Tensor) -> torch.Tensor:
         z = self.gcn(x, adj)
         b, t, n, h = z.shape
-        z = z.permute(0, 2, 1, 3).reshape(b * n, t, h)
+        z = torch.cat([x, z], dim=-1)
+        z = z.permute(0, 2, 1, 3).reshape(b * n, t, self.gru.input_size)
         out, _ = self.gru(z)
         y = self.head(out[:, -1]).reshape(b, n, self.horizon, -1)
         return y[:, :, -1]

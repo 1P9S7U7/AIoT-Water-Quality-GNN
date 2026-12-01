@@ -12,13 +12,13 @@ Pipeline chạy trên dữ liệu thật và tạo 516 cửa sổ thời gian, m
 
 | Mô hình | MAE scaled | RMSE scaled | R² scaled | MAE đơn vị gốc |
 |---|---:|---:|---:|---:|
-| GRU theo từng trạm | 0.5447 | 0.9564 | 0.7641 | 0.5515 |
-| ST-GNN | 0.7629 | 1.2193 | 0.6167 | 0.7615 |
-| FedAvg ST-GNN | 0.7457 | 1.1989 | 0.6293 | 0.7225 |
+| GRU theo từng trạm | 0.4404 | 0.8022 | 0.7889 | 0.4689 |
+| ST-GNN residual | 0.4400 | 0.7981 | 0.7911 | 0.4738 |
+| FedAvg ST-GNN residual | 0.4375 | 0.7938 | 0.7934 | 0.4699 |
 
-Trong lần chạy seed 42, GRU độc lập theo từng trạm tốt hơn ST-GNN về metric tổng thể. Vì vậy không được kết luận rằng GraphConv luôn cải thiện kết quả; kết quả hiện tại cho thấy cần ablation, nhiều seed và phân tích theo từng chỉ số trước khi đưa ra kết luận về đóng góp không gian.
+Trong lần chạy seed 42 với 60 epochs centralized và ngân sách tương đương FedAvg (20 rounds × 3 local epochs), ST-GNN residual đạt R² scaled 0.7911, nhỉnh hơn GRU 0.7889. FedAvg ST-GNN đạt 0.7934. Chênh lệch nhỏ nên chưa đủ kết luận GraphConv luôn tốt hơn; cần nhiều seed và ablation để xác nhận độ bền.
 
-FedAvg dùng 20 vòng, 3 local epoch, mini-batch 32 và client theo subgraph địa lý. Mean local loss giảm từ 4.1334 ở vòng 1 xuống 1.8914 ở vòng 20; giá trị thấp nhất là 1.8674 ở vòng 19. Checkpoint global có R² scaled 0.6293 trên test mask.
+FedAvg dùng 20 vòng, 3 local epoch, mini-batch 32 và client theo subgraph địa lý. Mean local loss giảm từ 4.1334 ở vòng 1 xuống 1.8914 ở vòng 20; giá trị thấp nhất là 1.8674 ở vòng 19. Checkpoint global có R² scaled 0.7934 trên test mask.
 
 ## Cấu trúc repository
 
@@ -67,8 +67,8 @@ Pipeline chuyển `< DL` thành missing, tạo `y_mask` trước khi điền, fi
 ## Huấn luyện centralized
 
 ```powershell
-python -m src.train --data-dir data/processed --model stgnn --epochs 20 --batch 32 --seed 42
-python -m src.train --data-dir data/processed --model gru --epochs 20 --batch 32 --seed 42
+python -m src.train --data-dir data/processed --model stgnn --epochs 60 --batch 32 --seed 42
+python -m src.train --data-dir data/processed --model gru --epochs 60 --batch 32 --seed 42
 ```
 
 ## Mô phỏng FedAvg

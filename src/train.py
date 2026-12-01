@@ -57,7 +57,7 @@ def masked_metrics(pred, true, mask, mean, scale):
     }
 
 
-def run(data_dir, model_name="stgnn", epochs=20, lr=1e-3, batch=32, out_dir="results", seed=42):
+def run(data_dir, model_name="stgnn", epochs=60, lr=1e-3, batch=32, out_dir="results", seed=42):
     set_seed(seed)
     data_dir, out_dir = Path(data_dir), Path(out_dir)
     d = np.load(data_dir / "water_quality_windows.npz", allow_pickle=True)
@@ -99,6 +99,6 @@ def run(data_dir, model_name="stgnn", epochs=20, lr=1e-3, batch=32, out_dir="res
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", required=True); ap.add_argument("--model", choices=["stgnn", "gru"], default="stgnn")
-    ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--epochs", type=int, default=60); ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--seed", type=int, default=42); ap.add_argument("--output", default="results")
     a = ap.parse_args(); run(a.data_dir, a.model, a.epochs, batch=a.batch, seed=a.seed, out_dir=a.output)
