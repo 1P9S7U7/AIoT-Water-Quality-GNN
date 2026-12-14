@@ -16,7 +16,7 @@ Pipeline chạy trên dữ liệu thật và tạo 516 cửa sổ thời gian, m
 | ST-GNN residual | 0.4400 | 0.7981 | 0.7911 | 0.4738 |
 | FedAvg ST-GNN residual | 0.4375 | 0.7938 | 0.7934 | 0.4699 |
 
-Trong lần chạy seed 42 với 60 epochs centralized và ngân sách tương đương FedAvg (20 rounds × 3 local epochs), ST-GNN residual đạt R² scaled 0.7911, nhỉnh hơn GRU 0.7889. FedAvg ST-GNN đạt 0.7934. Chênh lệch nhỏ nên chưa đủ kết luận GraphConv luôn tốt hơn; cần nhiều seed và ablation để xác nhận độ bền.
+Kết quả ba seed 42, 43 và 44 cho thấy ST-GNN residual đạt R² scaled trung bình `0.7916 ± 0.0005`, còn GRU đạt `0.7895 ± 0.0006`. MAE gốc trung bình lần lượt là `0.4705 ± 0.0035` và `0.4658 ± 0.0036`. FedAvg 3 client ở seed 42 đạt R² `0.7934`; ablation 5 client đạt `0.7929`. Chênh lệch nhỏ nên chưa đủ kết luận GraphConv luôn tốt hơn; cần xem đồng thời nhiều metric và persistence baseline.
 
 FedAvg dùng 20 vòng, 3 local epoch, mini-batch 32 và client theo subgraph địa lý. Mean local loss giảm từ 2.8686 ở vòng 1 xuống 1.1327 ở vòng 20; giá trị thấp nhất là 1.1264 ở vòng 19. Checkpoint global có R² scaled 0.7934 trên test mask.
 
@@ -29,8 +29,7 @@ AIoT-049/
 │   └── processed/           # metadata và artifact nhỏ; file NPZ lớn bị ignore
 ├── dashboard/               # dashboard HTML đọc dữ liệu qua API
 ├── docs/
-│   ├── architecture/        # sơ đồ kiến trúc draw.io/XML
-│   └── latex_report/        # source LaTeX
+│   └── architecture/        # sơ đồ kiến trúc draw.io/XML
 ├── results/                 # metrics/history JSON; checkpoint bị ignore
 ├── src/
 │   ├── data_pipeline.py
@@ -85,7 +84,7 @@ python -m src.federated `
 
 KMeans chia 149 trạm theo latitude/longitude thành các subgraph client. Các file `results/*.json` là nguồn số liệu chuẩn cho báo cáo.
 
-## API và dashboard
+Persistence baseline dùng giá trị cuối cùng trong cửa sổ lookback đạt R² scaled `0.7779`, MAE gốc `0.4363` và RMSE gốc `0.9070`. ST-GNN residual vượt persistence về R²/RMSE nhưng MAE gốc cao hơn nhẹ. Dữ liệu có tỷ lệ missing khoảng 31,0–31,2% tùy chỉ số. ST-GNN residual có 7.012 tham số, payload khoảng 27,39 KB mỗi client mỗi chiều truyền; tổng ước tính 3,21 MB cho 3 client × 20 vòng cả upload/download và 5,35 MB cho 5 client.
 
 ```powershell
 uvicorn src.api:app --reload
@@ -99,4 +98,4 @@ Source LaTeX nằm trong `docs/latex_report/`. Các bảng kết quả cần đ�
 
 ## Giới hạn
 
-Kết quả hiện tại chỉ là một seed. ST-GNN chỉ nhỉnh hơn GRU một khoảng nhỏ trên seed 42; cần chạy nhiều seed và thêm persistence baseline để kiểm chứng độ ổn định. Flower runtime chính thức và cảnh báo theo QCVN vẫn là hướng phát triển tiếp theo.
+Các kết quả chính đã được chạy trên ba seed 42, 43 và 44; kết quả seed 43 và 44 nằm trong `results/seed_43` và `results/seed_44`. Flower runtime chính thức và cảnh báo theo QCVN vẫn là hướng phát triển tiếp theo.

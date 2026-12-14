@@ -1,0 +1,202 @@
+[
+  {
+    "round": 1,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 3.038839772725716
+  },
+  {
+    "round": 2,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 2.01638591544241
+  },
+  {
+    "round": 3,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.654633549288807
+  },
+  {
+    "round": 4,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.5090329932351398
+  },
+  {
+    "round": 5,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.429353384890108
+  },
+  {
+    "round": 6,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.3410504737980347
+  },
+  {
+    "round": 7,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.323633469322808
+  },
+  {
+    "round": 8,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.2939638773090818
+  },
+  {
+    "round": 9,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.2412992494228559
+  },
+  {
+    "round": 10,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.2208380706799338
+  },
+  {
+    "round": 11,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.2180066330310626
+  },
+  {
+    "round": 12,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.1781748602023494
+  },
+  {
+    "round": 13,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.19560156418727
+  },
+  {
+    "round": 14,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.1803930078306768
+  },
+  {
+    "round": 15,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.1659172691850581
+  },
+  {
+    "round": 16,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.1585915124314463
+  },
+  {
+    "round": 17,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.118344980172622
+  },
+  {
+    "round": 18,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.1513016600894115
+  },
+  {
+    "round": 19,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.1391194478059425
+  },
+  {
+    "round": 20,
+    "clients": 3,
+    "client_nodes": [
+      78,
+      36,
+      35
+    ],
+    "mean_local_loss": 1.1008606924969928
+  }
+]

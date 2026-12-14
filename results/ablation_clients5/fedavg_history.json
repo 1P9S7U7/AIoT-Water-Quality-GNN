@@ -1,0 +1,242 @@
+[
+  {
+    "round": 1,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 3.3189445526171952
+  },
+  {
+    "round": 2,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 2.2863534215169077
+  },
+  {
+    "round": 3,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.9784557837706345
+  },
+  {
+    "round": 4,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.79399307568868
+  },
+  {
+    "round": 5,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.688373689391674
+  },
+  {
+    "round": 6,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.6152731141218772
+  },
+  {
+    "round": 7,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.5675943257716987
+  },
+  {
+    "round": 8,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.5271320181015209
+  },
+  {
+    "round": 9,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.4605695727543953
+  },
+  {
+    "round": 10,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.4588158377470115
+  },
+  {
+    "round": 11,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.4288617174594829
+  },
+  {
+    "round": 12,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.371223061512678
+  },
+  {
+    "round": 13,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.3566153342143086
+  },
+  {
+    "round": 14,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.3612799206605324
+  },
+  {
+    "round": 15,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.313286533798927
+  },
+  {
+    "round": 16,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.3038114339113234
+  },
+  {
+    "round": 17,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.3047395180433223
+  },
+  {
+    "round": 18,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.2745719347244655
+  },
+  {
+    "round": 19,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.2685162307360234
+  },
+  {
+    "round": 20,
+    "clients": 5,
+    "client_nodes": [
+      20,
+      60,
+      36,
+      31,
+      2
+    ],
+    "mean_local_loss": 1.2565382596009818
+  }
+]
